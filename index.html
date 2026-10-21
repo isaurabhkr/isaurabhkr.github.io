@@ -34,7 +34,6 @@
 <div><dt>Credential</dt><dd>ServiceNow Certified Technical Architect</dd></div>
 <div><dt>Studying</dt><dd>M.Tech in AI and Data Science, IIT Patna</dd></div>
 </dl></aside>
-<a href="#industry" class="scroll-indicator" aria-label="Scroll down">↓</a>
 </div></div>
 
 <section><div class="wrap">
@@ -106,6 +105,26 @@
 </ul></div>
 </div></div></section>
 
+<section id="leetcode"><div class="wrap">
+<h2>LeetCode</h2>
+<p class="sub">My problem-solving journey and coding practice.</p>
+<div class="card leetcode-card" style="max-width:600px;margin:0 auto;text-align:center;padding:2rem 2.5rem">
+<h3 style="font-size:1.5rem;margin-bottom:1rem">Coding Practice</h3>
+<p style="margin-bottom:1.5rem">I regularly solve problems on LeetCode to sharpen my algorithmic thinking and problem-solving skills. Check out my profile to see my progress and solutions.</p>
+<div style="margin:1.5rem 0">
+<a href="https://leetcode.com/u/isaurabhkr_/" target="_blank" rel="noopener" aria-label="View LeetCode profile">
+<picture>
+<source srcset="https://leetcard.jacoblin.cool/isaurabhkr_?theme=dark&font=roboto&ext=heatmap&hide_rank=true" media="(prefers-color-scheme: dark)">
+<img id="leetcode-img" src="https://leetcard.jacoblin.cool/isaurabhkr_?theme=light&font=roboto&ext=heatmap&hide_rank=true" alt="LeetCode activity heatmap" style="max-width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)">
+</picture>
+</a>
+<div id="leetcode-fallback" style="display:none;margin-top:1rem">
+<a href="https://leetcode.com/u/isaurabhkr_/" target="_blank" rel="noopener" class="btn primary">View my LeetCode profile</a>
+</div>
+</div>
+</div>
+</div></section>
+
 <section id="achievements" class="alt"><div class="wrap">
 <h2>Recognition</h2>
 <div class="cols" style="margin-top:1.2rem"><ul>
@@ -125,5 +144,14 @@
 </div></section>
 </main>
 <div id="footer-container"></div>
+<script>
+const leetcodeImg = document.getElementById('leetcode-img');
+if (leetcodeImg) {
+  leetcodeImg.onerror = function() {
+    this.style.display = 'none';
+    document.getElementById('leetcode-fallback').style.display = 'block';
+  };
+}
+</script>
 </body>
 </html>
