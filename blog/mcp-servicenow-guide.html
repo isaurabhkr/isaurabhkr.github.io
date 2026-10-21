@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP in plain English | Saurabh Kumar</title>
+<meta name="description" content="What the Model Context Protocol is, where it helps, and how to set up an MCP server in ServiceNow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="../index.html">Saurabh<i>.</i>Kumar</a>
+<nav aria-label="Main">
+<a href="../index.html">About</a>
+<a href="../index.html#industry">Industry</a>
+<a href="../index.html#skills">Skills</a>
+<a href="../blog/index.html" aria-current="page">Blog</a>
+<a href="../referrals.html">Referrals</a>
+</nav></div></header>
+<main>
+
+<article class="post">
+<div class="band"><div class="wrap head">
+<div class="meta"><a href="index.html">Blog</a> &nbsp;/&nbsp; <time datetime="2026-10-21">21 Oct 2026</time> &nbsp;·&nbsp; 8 min read</div>
+<h1>MCP in plain English: what it is, where it helps, and how to set it up in ServiceNow</h1>
+<p class="dek">One protocol lets AI assistants use your tools and data without a custom integration for every pair. Here is how it works and how to turn it on in your instance.</p>
+<div class="pills"><span>MCP</span><span>ServiceNow</span><span>Agentic AI</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc" aria-label="Contents" style="display:block"><b>In this article</b><ol>
+<li><a href="#what">What MCP is</a></li>
+<li><a href="#uses">Where it helps</a></li>
+<li><a href="#setup">Set it up in ServiceNow</a></li>
+<li><a href="#debug">When tools do not show up</a></li>
+<li><a href="#tips">Design tips</a></li></ol></nav>
+
+<div class="prose">
+<h2 id="what">What MCP is</h2>
+<p>The Model Context Protocol (MCP) is an open standard that defines how an AI application talks to external tools and data. Before it, every assistant needed its own connector for every system. With MCP, a system exposes its capabilities once, and any MCP-aware assistant can use them.</p>
+<p>Think of it as USB-C for AI tools. Two roles matter:</p>
+<ul>
+<li><strong>MCP client:</strong> the AI app, such as a chat assistant or an agent framework. It decides when to call a tool.</li>
+<li><strong>MCP server:</strong> the system that publishes tools, like "get case summary" or "search knowledge". It runs them and returns results.</li>
+</ul>
+<div class="flow" aria-label="MCP flow"><span>AI client</span><i>asks</i><span class="hub">MCP server</span><i>runs</i><span>Your system</span></div>
+<p>A session is short. The client connects and authenticates, asks the server which tools exist, then calls the ones it needs with structured inputs.</p>
+<pre><code>// 1. Discover
+{ "jsonrpc": "2.0", "id": 1, "method": "tools/list" }
+
+// 2. Call a tool
+{ "jsonrpc": "2.0", "id": 2, "method": "tools/call",
+  "params": { "name": "get_case_summary",
+              "arguments": { "case_number": "CS0012345" } } }</code></pre>
+<p>Each tool carries a name, a plain-language description and an input schema. The model reads those to decide what to call, so clear descriptions matter as much as the code behind them.</p>
+
+<h2 id="uses">Where it helps</h2>
+<p>MCP pays off wherever an AI needs live, governed access to a business system instead of a pasted snippet.</p>
+<ul>
+<li><strong>Customer support:</strong> summarize a case, find related knowledge articles, draft a reply from case history.</li>
+<li><strong>IT operations:</strong> look up an incident, check recent changes on a service, suggest next steps for triage.</li>
+<li><strong>HR and employee service:</strong> answer policy questions from approved knowledge and open a request on someone's behalf.</li>
+<li><strong>Developer assistants:</strong> let a coding tool query records or call an internal API while you work.</li>
+<li><strong>Multi-system workflows:</strong> one agent that reads from ServiceNow, then acts in another tool, using the same protocol for both.</li>
+</ul>
+<div class="callout"><p>The win is reuse. A tool you expose once is available to every compatible client, and access control stays in one place.</p></div>
+
+<h2 id="setup">Set it up in ServiceNow</h2>
+<p>ServiceNow ships this as the <strong>MCP Server Console</strong>. You create a server, add tools to it, and let clients connect over OAuth 2.0. Menu names can differ slightly between releases, so check the documentation for yours.</p>
+<h3>Before you start</h3>
+<ul>
+<li>The Now Assist application is activated, with the Generative AI Controller and the Now Assist plugins installed. MCP Server Console is available through the ServiceNow Store and depends on them.</li>
+<li>You have the AI administrator role on the instance.</li>
+<li>You know which capability you want to expose and who may use it.</li>
+</ul>
+<ol class="steps">
+<li><h3>Open MCP Server Console and create a server</h3><p>Give it a clear name and description. Use one server per audience or workflow, for example one for IT and one for HR, so each client only sees what it needs.</p></li>
+<li><h3>Add tools</h3><p>Tools can be built from Now Assist skills, subflows, actions, REST APIs, scripted APIs and knowledge graphs. Pick the capability, then choose which fields appear as tool inputs. Expose the minimum.</p></li>
+<li><h3>Set up authentication</h3><p>Create an OAuth inbound integration for each client. Newer releases embed OAuth client registration in the server wizard. Third-party identity providers are also supported in recent releases.</p></li>
+<li><h3>Connect the client</h3><p>In your MCP client, add the server URL and the OAuth details. The URL usually follows this shape, but copy the exact value from the console.</p>
+<pre><code>https://&lt;your-instance&gt;.service-now.com/sncapps/mcp-server/mcp/&lt;server_name&gt;</code></pre></li>
+<li><h3>Test discovery, then a real call</h3><p>Ask the client to list tools. If you see your tools, call one with sample input and check the result matches what the same user would see in the platform.</p></li>
+</ol>
+
+<h2 id="debug">When tools do not show up</h2>
+<p>The most common symptom is a client that authenticates but sees an empty tool list. Check these in order:</p>
+<ul>
+<li><strong>Wrong server URL.</strong> The client points at a different server than the one you added tools to.</li>
+<li><strong>Tool not attached or not active.</strong> Open the tool in the console and confirm it is active and belongs to this server.</li>
+<li><strong>OAuth scope or user permissions.</strong> A valid token can still return no tools if the integration or the user lacks access.</li>
+</ul>
+
+<h2 id="tips">Design tips</h2>
+<ul>
+<li><strong>Write descriptions for the model.</strong> Say what the tool does, what it needs and what it returns. Vague names lead to wrong calls.</li>
+<li><strong>Keep tools narrow.</strong> "Get case summary" beats "do case stuff". Small tools are easier to secure and test.</li>
+<li><strong>Apply least privilege.</strong> Separate servers and scoped OAuth clients per use case. Prefer read tools first, then add write actions deliberately.</li>
+<li><strong>Return compact, structured results.</strong> Models handle trimmed fields better than full records.</li>
+<li><strong>Log and review calls.</strong> Treat tool use like any other API traffic you need to audit.</li>
+</ul>
+<p>MCP does not make an AI smarter. It gives it safe, standard reach into the systems where the work already happens. That is where most of the value is.</p>
+</div>
+<p style="margin-top:2.5rem"><a href="index.html">Back to all posts</a></p>
+</div></article>
+</main>
+</body>
+</html>
