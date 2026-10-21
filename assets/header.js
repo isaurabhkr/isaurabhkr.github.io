@@ -8,8 +8,8 @@ function loadHeader() {
 
   // Simple path detection
   const isBlog = currentPath.includes('/blog');
-  const isBeyondCode = currentPath.includes('beyond-code.html');
-  const isReferrals = currentPath.includes('referrals.html');
+  const isBeyondCode = currentPath.includes('beyond-code');
+  const isReferrals = currentPath.includes('referrals');
   const isHome = currentPath === '/' || currentPath === '/index.html' || (currentPath.endsWith('index.html') && !isBlog);
 
   const headerHTML = `
@@ -21,8 +21,8 @@ function loadHeader() {
           <a href="/#industry">Industry</a>
           <a href="/#skills">Skills</a>
           <a href="/blog/" ${isBlog ? 'aria-current="page"' : ''}>Blog</a>
-          <a href="/beyond-code.html" ${isBeyondCode ? 'aria-current="page"' : ''}>Beyond Code</a>
-          <a href="/referrals.html" ${isReferrals ? 'aria-current="page"' : ''}>Referrals</a>
+          <a href="/beyond-code/" ${isBeyondCode ? 'aria-current="page"' : ''}>Beyond Code</a>
+          <a href="/referrals/" ${isReferrals ? 'aria-current="page"' : ''}>Referrals</a>
         </nav>
       </div>
     </header>

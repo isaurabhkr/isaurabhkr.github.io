@@ -6,7 +6,7 @@ function loadFooter() {
   const footerHTML = `
     <footer class="site">
       <div class="wrap">
-        <p><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/beyond-code.html">Beyond Code</a> · <a href="/referrals.html">Referrals</a></p>
+        <p><a href="/">Home</a> · <a href="/blog/">Blog</a> · <a href="/beyond-code/">Beyond Code</a> · <a href="/referrals/">Referrals</a></p>
       </div>
     </footer>
   `;

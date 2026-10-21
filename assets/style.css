@@ -317,3 +317,45 @@ iframe{border-radius:10px;box-shadow:var(--shadow)}
 .referrals-page section h2{font-size:1.8rem;margin-bottom:.5rem}
 .referrals-page .ref ul li{margin:.4rem 0}
 .referrals-page .ref ul li::marker{color:var(--accent);font-weight:700}
+
+/* ---- ServiceNow-inspired theme (Horizon fonts: Cabin + Lato; Infinite Blue, Wasabi Green) ---- */
+:root{
+  --paper:#f8f7f4; --surface:#ffffff; --tint:#e9f3ee; --ink:#032d42; --muted:#4e6572; --line:#dde3e1;
+  --accent:#0a7a5c; --accent-ink:#ffffff; --mark:#62d84e;
+  --code-bg:#032d42; --code-ink:#e3efe9;
+  --brand-deep:#021c2a; --brand:#032d42; --brand-teal:#0a4a5c;
+  --shadow:0 1px 2px rgba(3,45,66,.06),0 10px 28px -14px rgba(3,45,66,.22);
+  --display:"Cabin","Segoe UI",system-ui,sans-serif;
+  --body:"Lato","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#021c2a; --surface:#05293b; --tint:#0b3a4e; --ink:#eef4f1; --muted:#a6bac2; --line:#14465b; --accent:#62d84e; --accent-ink:#032d42; --mark:#62d84e; --code-bg:#011420; --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6)}
+}
+body{font-size:1.06rem;line-height:1.7}
+h1,h2,h3{letter-spacing:-.01em}
+.hero h1{letter-spacing:-.02em;font-weight:700}
+.band,.hero-bg{color:#eef4f1;background:
+  radial-gradient(55rem 26rem at 88% -10%,rgba(98,216,78,.28),transparent 60%),
+  radial-gradient(34rem 22rem at 0% 110%,rgba(0,163,173,.25),transparent 60%),
+  linear-gradient(160deg,var(--brand-deep) 0%,var(--brand) 55%,var(--brand-teal) 140%)}
+.hero .role{color:var(--mark)}
+.hero p.lead,.band .dek{color:#d3e2e6}
+.pagehead p,.band .meta,.band .meta a{color:#a9cbd2}
+.btn{border-radius:999px;padding:.7rem 1.4rem}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.hero .btn.primary{background:var(--mark);border-color:var(--mark);color:var(--brand);box-shadow:0 6px 18px -6px rgba(98,216,78,.6)}
+.hero .btn.primary:hover{box-shadow:0 10px 26px -8px rgba(98,216,78,.7)}
+.facts{border-radius:20px}
+.facts dt{color:#9fd9b6}
+.mono{color:var(--brand);background:linear-gradient(135deg,#8be678,var(--mark));box-shadow:0 8px 20px -8px rgba(98,216,78,.7)}
+.card,.ref,.post-card,.job{border-radius:16px}
+.card:hover,.post-card:hover{box-shadow:0 18px 40px -18px rgba(3,45,66,.4)}
+.cards>.card:nth-child(3),.skillgrid>.card:nth-child(3n){border-top-color:#00a3ad}
+.chips li{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.chips li:hover{box-shadow:0 4px 12px rgba(3,45,66,.25)}
+nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--mark)}
+.brand i{color:var(--mark)}
+.leetcode-card{box-shadow:0 8px 24px -12px rgba(3,45,66,.3)}
+.badge a:hover,.badge a:focus-visible{box-shadow:0 22px 40px -18px rgba(3,45,66,.45)}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 0 0 rgba(98,216,78,.4),var(--shadow)}50%{box-shadow:0 0 0 8px rgba(98,216,78,0),var(--shadow)}}
+@media (prefers-color-scheme:dark){.btn.primary{background:var(--mark);border-color:var(--mark);color:var(--brand)}}

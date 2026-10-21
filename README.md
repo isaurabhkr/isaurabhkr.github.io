@@ -5,7 +5,9 @@ A personal portfolio and blog built with HTML and CSS. It is ready for GitHub Pa
 ## Structure
 ```
 index.html        Home page (about, industry, research, skills, education)
-referrals.html    Referral links
+beyond-code/index.html  Beyond Code page (served at /beyond-code/)
+referrals/index.html    Referral links (served at /referrals/)
+beyond-code.html, referrals.html  Redirects from the old .html URLs
 blog/
   index.html      Blog listing
   post-template.html   Starting point for new posts
@@ -27,7 +29,7 @@ assets/style.css  All styling
 
 ## Edit content
 - **Home page:** edit the matching section in `index.html`.
-- **Referrals:** edit the `.ref` blocks in `referrals.html`.
+- **Referrals:** edit the `.ref` blocks in `referrals/index.html`.
 - **Colors and fonts:** change the variables at the top of `assets/style.css`.
 
 ## Local preview

@@ -8,28 +8,35 @@
 <meta name="description" content="The page you're looking for doesn't exist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/script.js" defer></script>
-<script src="assets/header.js" defer></script>
-<script src="assets/footer.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/404.css">
+<script src="/assets/script.js" defer></script>
+<script src="/assets/header.js" defer></script>
+<script src="/assets/footer.js" defer></script>
 </head>
 <body>
 <div id="header-container"></div>
-<main>
+<main class="notfound">
 
-<div class="band"><div class="wrap pagehead">
-<h1>404</h1>
-<p>Page not found. But that's okay — every exit is an entry somewhere.</p>
+<div class="band"><div class="wrap notfound-hero">
+<p class="notfound-code" aria-hidden="true">4<span>0</span>4</p>
+<h1>Page not found</h1>
+<p class="notfound-lead">Every exit is an entry somewhere. This one just isn't a page.</p>
+<p class="notfound-path">Requested: <code id="missing-path"></code></p>
 </div></div>
-<div class="wrap" style="padding-top:2.2rem;max-width:600px;text-align:center">
-<p style="font-size:1.2rem;margin-bottom:2rem">The page you're looking for doesn't exist or has been moved.</p>
-<div class="cta" style="justify-content:center">
-<a class="btn primary" href="/">Go Home</a>
-<a class="btn" href="/blog/">Read Blog</a>
-</div>
+
+<div class="wrap notfound-body">
+<p>The link may be old, mistyped, or the page has moved. Try one of these instead:</p>
+<ul class="notfound-links">
+<li><a href="/"><b>Home</b><span>About, experience, skills and certifications</span></a></li>
+<li><a href="/blog/"><b>Blog</b><span>Agentic AI, MCP and backend engineering</span></a></li>
+<li><a href="/beyond-code/"><b>Beyond Code</b><span>Travel videos and quotes</span></a></li>
+<li><a href="/referrals/"><b>Referrals</b><span>ServiceNow job and product referrals</span></a></li>
+</ul>
 </div>
 </main>
 <div id="footer-container"></div>
+<script>document.getElementById('missing-path').textContent = location.pathname;</script>
 </body>
 </html>
