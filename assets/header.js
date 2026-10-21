@@ -20,9 +20,11 @@ function loadHeader() {
           <a href="/" ${isHome ? 'aria-current="page"' : ''}>About</a>
           <a href="/#industry">Industry</a>
           <a href="/#skills">Skills</a>
+          <a href="/#badges">Certifications</a>
           <a href="/blog/" ${isBlog ? 'aria-current="page"' : ''}>Blog</a>
           <a href="/beyond-code.html" ${isBeyondCode ? 'aria-current="page"' : ''}>Beyond Code</a>
           <a href="/referrals.html" ${isReferrals ? 'aria-current="page"' : ''}>Referrals</a>
+          <a href="/#contact">Contact</a>
         </nav>
       </div>
     </header>
