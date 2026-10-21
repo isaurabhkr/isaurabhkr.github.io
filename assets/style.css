@@ -265,8 +265,8 @@ nav a:hover::after{width:80%}
 }
 
 /* smooth section reveal */
-section{opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
-section.visible{opacity:1;transform:translateY(0)}
+section,.band,.pagehead,.note,.post-card,.ref,.card{opacity:0;transform:translateY(30px);transition:all 0.6s cubic-bezier(0.4,0,0.2,1)}
+section.visible,.band.visible,.pagehead.visible,.note.visible,.post-card.visible,.ref.visible,.card.visible{opacity:1;transform:translateY(0)}
 
 /* enhanced buttons */
 .btn{position:relative;overflow:hidden}

@@ -5,10 +5,12 @@ function loadHeader() {
 
   // Get current page path to set active state
   const currentPath = window.location.pathname;
-  const isBlog = currentPath.includes('/blog/') && currentPath !== '/blog/';
+
+  // Simple path detection
+  const isBlog = currentPath.includes('/blog');
   const isBeyondCode = currentPath.includes('beyond-code.html');
   const isReferrals = currentPath.includes('referrals.html');
-  const isHome = currentPath === '/' || currentPath.endsWith('index.html') && !currentPath.includes('/blog/');
+  const isHome = currentPath === '/' || currentPath === '/index.html' || (currentPath.endsWith('index.html') && !isBlog);
 
   const headerHTML = `
     <header class="site">

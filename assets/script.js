@@ -12,9 +12,9 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-// Observe all sections
-document.querySelectorAll('section').forEach(section => {
-  observer.observe(section);
+// Observe all sections and other animatable elements
+document.querySelectorAll('section, .band, .pagehead, .note, .post-card, .ref, .card').forEach(element => {
+  observer.observe(element);
 });
 
 // Smooth scroll for anchor links
@@ -32,7 +32,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 // Add stagger animation to cards
-const cards = document.querySelectorAll('.card');
+const cards = document.querySelectorAll('.card, .post-card, .ref');
 cards.forEach((card, index) => {
   card.style.animationDelay = `${index * 0.1}s`;
 });
