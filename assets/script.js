@@ -42,7 +42,7 @@ const commands = [
   { cmd: 'whoami', output: 'Saurabh Kumar<br><span class="highlight">Senior Software Engineer · Backend & AI</span>' },
   { cmd: 'cat experience.txt', output: '<span class="info">HSBC</span> · Software Engineer (2019-2021)<br><span class="info">American Express</span> · Engineer II (2022-2024)<br><span class="info">ServiceNow</span> · Senior Software Engineer (2024-Present)' },
   { cmd: 'ls skills/', output: 'Java  Spring-Boot  Kafka  Python  LLMs  MCP  GenAI  ServiceNow' },
-  { cmd: 'echo $CURRENT_FOCUS', output: '<span class="success">Shipping AI powered features in NowSupport @ServiceNow</span><br><span class="info">Status: Caffeinated and coding</span>' },
+  { cmd: 'echo $CURRENT_FOCUS', output: '<span class="success">Shipping AI-powered features in Now Support @ServiceNow</span><br><span class="info">Status: Caffeinated and coding</span>' },
   { cmd: 'cat socials.txt', output: '<a href="https://linkedin.com/in/isaurabhkr" target="_blank" style="color:#62d84e;text-decoration:none">LinkedIn →</a><br><a href="https://github.com/isaurabhkr" target="_blank" style="color:#62d84e;text-decoration:none">GitHub →</a>' },
   { cmd: 'neofetch', output: `
 <pre style="margin:0;font-size:.85rem">

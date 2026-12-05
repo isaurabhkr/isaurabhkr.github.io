@@ -1,18 +1,25 @@
 # Portfolio Website
 
-A personal portfolio and blog built with HTML and CSS. It is ready for GitHub Pages and needs no build step.
+A personal portfolio and blog built with plain HTML, CSS and JavaScript. It is ready for GitHub Pages and needs no build step.
 
 ## Structure
 ```
-index.html        Home page (about, industry, research, skills, education)
+index.html              Home page (terminal hero, work, skills, education, certifications, research, contact)
 beyond-code/index.html  Beyond Code page (served at /beyond-code/)
-referrals/index.html    Referral links (served at /referrals/)
+referrals/index.html    Job and product referrals (served at /referrals/)
 beyond-code.html, referrals.html  Redirects from the old .html URLs
+404.html                Custom not-found page (styled by assets/404.css)
 blog/
-  index.html      Blog listing
-  post-template.html   Starting point for new posts
-assets/style.css  All styling
-.nojekyll         Tells GitHub Pages to serve files as they are
+  index.html            Blog listing
+  post-template.html    Starting point for new posts
+assets/
+  style.css             All styling
+  script.js             Terminal typing animation, terminal/static toggle, hero particles
+  header.js, footer.js  Shared header and footer (see COMPONENTS.md)
+  favicon.svg           Site icon
+  logos/                Company, school and certification logos
+robots.txt, sitemap.xml SEO files
+.nojekyll               Tells GitHub Pages to serve files as they are
 ```
 
 ## Deploy on GitHub Pages
@@ -25,12 +32,16 @@ assets/style.css  All styling
 1. Copy `blog/post-template.html` to a new file, for example `blog/my-post.html`.
 2. Remove the `noindex` meta tag, then update the title, date and content.
 3. Add a post card for it at the top of the list in `blog/index.html`. An example is in the HTML comment.
-4. Commit and push your changes.
+4. Add the new URL to `sitemap.xml`.
+5. Commit and push your changes.
 
 ## Edit content
 - **Home page:** edit the matching section in `index.html`.
-- **Referrals:** edit the `.ref` blocks in `referrals/index.html`.
-- **Colors and fonts:** change the variables at the top of `assets/style.css`.
+- **Terminal commands:** edit the `commands` array in `assets/script.js` (each entry has a `cmd` and an HTML `output`). The red and yellow terminal buttons switch to the static intro.
+- **Certifications:** add a `<li class="badge">` in the `#badges` section of `index.html` (use `badge featured` to highlight it), and add a matching `hasCredential` entry in the JSON-LD at the top of the page.
+- **Referrals:** edit the `.rf-ticket` (job referral) and `.rf-coupon` cards in `referrals/index.html`. Set each coupon's brand colour with `style="--c:#hex"`.
+- **Colors and fonts:** change the variables at the top of `assets/style.css` (the ServiceNow theme overrides are further down).
+- **SEO:** when you change a page, update its `<lastmod>` date in `sitemap.xml`.
 
 ## Local preview
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit `http://localhost:8000`.
+Run `python3 -m http.server` in this folder and visit `http://localhost:8000`. Opening `index.html` directly also works, but root-relative links such as `/beyond-code/` only resolve through a server.

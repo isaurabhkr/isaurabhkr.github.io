@@ -46,7 +46,7 @@ Use relative paths for the scripts:
 The header component automatically:
 - Displays the navigation menu
 - Sets the active state (`aria-current="page"`) based on the current URL
-- Includes links to: About, Industry, Skills, Blog, Beyond Code, Referrals
+- Includes links to: About, Skills, Blog, Beyond Code, Referrals
 
 ### Footer (`assets/footer.js`)
 

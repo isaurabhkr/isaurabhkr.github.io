@@ -18,7 +18,6 @@ function loadHeader() {
         <a class="brand" href="/">Saurabh<i>.</i>Kumar</a>
         <nav aria-label="Main">
           <a href="/" ${isHome ? 'aria-current="page"' : ''}>About</a>
-          <a href="/#industry">Industry</a>
           <a href="/#skills">Skills</a>
           <a href="/blog/" ${isBlog ? 'aria-current="page"' : ''}>Blog</a>
           <a href="/beyond-code/" ${isBeyondCode ? 'aria-current="page"' : ''}>Beyond Code</a>
