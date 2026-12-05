@@ -111,21 +111,17 @@ function typeCommand() {
 }
 
 function addOutput(html) {
-  const outputLine = document.createElement('div');
-  outputLine.className = 'terminal-line';
-  outputLine.innerHTML = `<span class="prompt">saurabh@portfolio:~$</span><span class="command">${commands[commandIndex].cmd}</span>`;
-  terminal.appendChild(outputLine);
+  // Remove cursor from current line and remove the ID
+  const currentLine = typingCommand.parentElement;
+  const cursor = currentLine.querySelector('.cursor');
+  if (cursor) cursor.remove();
+  typingCommand.removeAttribute('id');
 
+  // Add output below current line
   const outputDiv = document.createElement('div');
   outputDiv.className = 'terminal-output';
   outputDiv.innerHTML = html;
   terminal.appendChild(outputDiv);
-
-  // Clear old typing command
-  if (typingCommand) {
-    typingCommand.textContent = '';
-    typingCommand.removeAttribute('id');
-  }
 
   // Add new command line
   const newLine = document.createElement('div');
@@ -144,3 +140,114 @@ function addOutput(html) {
 
 // Start typing after a short delay
 setTimeout(typeCommand, 1000);
+
+// Toggle between hero content and terminal
+const toggleViewHeroBtn = document.getElementById('toggleViewHero');
+const closeBtn = document.querySelector('.terminal-btn.close');
+const minimizeBtn = document.querySelector('.terminal-btn.minimize');
+const maximizeBtn = document.querySelector('.terminal-btn.maximize');
+const heroContent = document.getElementById('heroContent');
+const terminalContainer = document.getElementById('terminalContainer');
+let isTerminalView = true;
+
+function toggleView() {
+  isTerminalView = !isTerminalView;
+  
+  if (isTerminalView) {
+    heroContent.style.display = 'none';
+    terminalContainer.style.display = 'block';
+    if (toggleViewHeroBtn) {
+      toggleViewHeroBtn.style.display = 'inline-block';
+      toggleViewHeroBtn.textContent = '📝 Static View';
+    }
+  } else {
+    heroContent.style.display = 'block';
+    terminalContainer.style.display = 'none';
+    if (toggleViewHeroBtn) {
+      toggleViewHeroBtn.style.display = 'none';
+    }
+  }
+}
+
+if (toggleViewHeroBtn) {
+  toggleViewHeroBtn.addEventListener('click', toggleView);
+}
+
+if (closeBtn) {
+  closeBtn.addEventListener('click', () => {
+    if (isTerminalView) toggleView();
+  });
+}
+
+if (minimizeBtn) {
+  minimizeBtn.addEventListener('click', () => {
+    if (isTerminalView) toggleView();
+  });
+}
+
+if (maximizeBtn) {
+  maximizeBtn.addEventListener('click', () => {
+    if (!isTerminalView) toggleView();
+  });
+}
+
+// Particle animation for hero background
+const particlesCanvas = document.getElementById('particles');
+if (particlesCanvas) {
+  const ctx = particlesCanvas.getContext('2d');
+  let particles = [];
+  const particleCount = 50;
+
+  function resizeCanvas() {
+    particlesCanvas.width = particlesCanvas.offsetWidth;
+    particlesCanvas.height = particlesCanvas.offsetHeight;
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+
+    reset() {
+      this.x = Math.random() * particlesCanvas.width;
+      this.y = Math.random() * particlesCanvas.height;
+      this.size = Math.random() * 3 + 1;
+      this.speedX = (Math.random() - 0.5) * 0.5;
+      this.speedY = (Math.random() - 0.5) * 0.5;
+      this.opacity = Math.random() * 0.5 + 0.2;
+    }
+
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+
+      if (this.x < 0 || this.x > particlesCanvas.width) this.speedX *= -1;
+      if (this.y < 0 || this.y > particlesCanvas.height) this.speedY *= -1;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(98, 216, 78, ${this.opacity})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function animateParticles() {
+    ctx.clearRect(0, 0, particlesCanvas.width, particlesCanvas.height);
+    particles.forEach(particle => {
+      particle.update();
+      particle.draw();
+    });
+    requestAnimationFrame(animateParticles);
+  }
+
+  animateParticles();
+}
