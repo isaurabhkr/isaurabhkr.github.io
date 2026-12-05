@@ -36,3 +36,111 @@ const cards = document.querySelectorAll('.card, .post-card, .ref');
 cards.forEach((card, index) => {
   card.style.animationDelay = `${index * 0.1}s`;
 });
+
+// Terminal typing effect
+const commands = [
+  { cmd: 'whoami', output: 'Saurabh Kumar<br><span class="highlight">Senior Software Engineer · Backend & AI</span>' },
+  { cmd: 'cat experience.txt', output: '<span class="info">HSBC</span> · Software Engineer (2019-2021)<br><span class="info">American Express</span> · Engineer II (2022-2024)<br><span class="info">ServiceNow</span> · Senior Software Engineer (2024-Present)' },
+  { cmd: 'ls skills/', output: 'Java  Spring-Boot  Kafka  Python  LLMs  MCP  GenAI  ServiceNow' },
+  { cmd: 'echo $CURRENT_FOCUS', output: '<span class="success">Making AI based features for NowSupport</span><br><span class="info">Status: Caffeinated and coding</span>' },
+  { cmd: 'cat socials.txt', output: '<a href="https://linkedin.com/in/isaurabhkr" target="_blank" style="color:#62d84e;text-decoration:none">LinkedIn →</a><br><a href="https://github.com/isaurabhkr" target="_blank" style="color:#62d84e;text-decoration:none">GitHub →</a>' },
+  { cmd: 'neofetch', output: `
+<pre style="margin:0;font-size:.85rem">
+   ██╗  ██╗██╗███╗   ███╗██╗ ██████╗ ███████╗
+   ██║ ██╔╝██║████╗ ████║██║██╔═══██╗██╔════╝
+   █████╔╝ ██║██╔████╔██║██║██║   ██║███████╗
+   ██╔═██╗ ██║██║╚██╔╝██║██║██║   ██║╚════██║
+   ██║  ██╗██║██║ ╚═╝ ██║██║╚██████╔╝███████║
+   ╚═╝  ╚═╝╚═╝╚═╝     ╚═╝╚═╝ ╚═════╝ ╚══════╝
+   
+   OS: macOS
+   Host: Remote, India
+   Kernel: GenAI + MCP
+   Uptime: 7+ years
+   Shell: Java, Spring Boot, Python
+   Resolution: 1920x1080
+   Theme: ServiceNow
+</pre>` }
+];
+
+let commandIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typingSpeed = 80;
+const deletingSpeed = 40;
+const pauseTime = 2000;
+
+const terminal = document.getElementById('terminal');
+let typingCommand = document.getElementById('typing-command');
+
+function typeCommand() {
+  const currentCommand = commands[commandIndex].cmd;
+
+  if (isDeleting) {
+    typingCommand.textContent = currentCommand.substring(0, charIndex - 1);
+    charIndex--;
+  } else {
+    typingCommand.textContent = currentCommand.substring(0, charIndex + 1);
+    charIndex++;
+  }
+
+  // Auto scroll to bottom while typing
+  terminal.scrollTop = terminal.scrollHeight;
+
+  // Add random variation to typing speed for more realistic effect
+  const randomVariation = Math.random() * 30 - 15; // -15ms to +15ms
+  let typeSpeed = isDeleting ? deletingSpeed + randomVariation : typingSpeed + randomVariation;
+
+  if (!isDeleting && charIndex === currentCommand.length) {
+    typeSpeed = pauseTime;
+    setTimeout(() => {
+      addOutput(commands[commandIndex].output);
+      isDeleting = true;
+      typeCommand();
+    }, typeSpeed);
+    return;
+  }
+
+  if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    commandIndex = (commandIndex + 1) % commands.length;
+    typeSpeed = 500;
+  }
+
+  setTimeout(typeCommand, typeSpeed);
+}
+
+function addOutput(html) {
+  const outputLine = document.createElement('div');
+  outputLine.className = 'terminal-line';
+  outputLine.innerHTML = `<span class="prompt">saurabh@portfolio:~$</span><span class="command">${commands[commandIndex].cmd}</span>`;
+  terminal.appendChild(outputLine);
+
+  const outputDiv = document.createElement('div');
+  outputDiv.className = 'terminal-output';
+  outputDiv.innerHTML = html;
+  terminal.appendChild(outputDiv);
+
+  // Clear old typing command
+  if (typingCommand) {
+    typingCommand.textContent = '';
+    typingCommand.removeAttribute('id');
+  }
+
+  // Add new command line
+  const newLine = document.createElement('div');
+  newLine.className = 'terminal-line';
+  newLine.innerHTML = `<span class="prompt">saurabh@portfolio:~$</span><span class="command" id="typing-command"></span><span class="cursor">▋</span>`;
+  terminal.appendChild(newLine);
+
+  // Update reference to new element
+  typingCommand = newLine.querySelector('.command');
+
+  // Auto scroll to bottom after adding everything
+  setTimeout(() => {
+    terminal.scrollTop = terminal.scrollHeight;
+  }, 10);
+}
+
+// Start typing after a short delay
+setTimeout(typeCommand, 1000);
