@@ -138,8 +138,8 @@ function addOutput(html) {
   }, 10);
 }
 
-// Start typing after a short delay
-setTimeout(typeCommand, 1000);
+// Start typing after a short delay (only on pages with a terminal)
+if (terminal && typingCommand) setTimeout(typeCommand, 1000);
 
 // Toggle between hero content and terminal
 const toggleViewHeroBtn = document.getElementById('toggleViewHero');

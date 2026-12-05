@@ -46,6 +46,11 @@ nav a[aria-current="page"]{color:var(--ink);background:var(--tint);box-shadow:in
 .terminal-btn.close{background:#ff5f56}
 .terminal-btn.minimize{background:#ffbd2e}
 .terminal-btn.maximize{background:#27c93f}
+.terminal-btn{position:relative;display:grid;place-items:center}
+.terminal-btn.close::after,.terminal-btn.minimize::after{font-family:system-ui,sans-serif;font-size:10px;font-weight:700;line-height:1;color:rgba(0,0,0,.65);opacity:0;transition:opacity .15s}
+.terminal-btn.close::after{content:"×"}
+.terminal-btn.minimize::after{content:"−"}
+.terminal-btn.close:hover::after,.terminal-btn.minimize:hover::after{opacity:1}
 .terminal-title{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.85rem;color:var(--muted);flex:1}
 .terminal-toggle-hero{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transition:all .2s}
 .terminal-toggle-hero:hover{filter:brightness(1.1);transform:translateY(-1px)}
@@ -343,6 +348,9 @@ footer.site::before{content:"";position:absolute;top:0;left:0;right:0;height:1px
 
 /* video embeds */
 iframe{border-radius:10px;box-shadow:var(--shadow)}
+.cards.video-cards{grid-template-columns:1fr;gap:1.8rem}
+.video-cards .card{padding:1.8rem 2rem}
+.video-cards .card h3{font-size:1.4rem}
 
 /* job referral section styling */
 .referrals-page section h2{font-size:1.8rem;margin-bottom:.5rem}
@@ -526,3 +534,82 @@ img[src]{background:transparent}
 .hero-main h1{font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1.05}
 .hero-main .role{margin:.5rem 0 0}
 .hero-main .terminal-container{margin-top:1.2rem}
+
+/* ---- referrals page ---- */
+.rf-eyebrow{font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}
+.band .rf-eyebrow{color:var(--mark)}
+.rf-page{padding-top:2.6rem;padding-bottom:3rem}
+.rf-section{padding:0;margin:0 0 3.4rem}
+.rf-h2{font-size:clamp(1.7rem,3.5vw,2.2rem);margin:0 0 .4rem}
+.rf-muted{color:var(--muted);font-size:.92rem;margin:.15rem 0 0}
+.rf-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-top:auto}
+.rf-actions .btn{margin:0}
+
+/* job ticket */
+.rf-ticket{display:grid;grid-template-columns:1.5fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -30px rgba(3,45,66,.45);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.rf-ticket:hover{transform:translateY(-4px);box-shadow:0 30px 70px -30px rgba(3,45,66,.55)}
+.rf-ticket-main{padding:2rem 2.2rem;display:flex;flex-direction:column;gap:.9rem}
+.rf-ticket-main>p{margin:0;color:var(--muted)}
+.rf-ticket-head{display:flex;align-items:center;gap:1rem}
+.rf-ticket-head h3{font-size:1.45rem}
+.rf-ticket-logo{flex:0 0 3.4rem;width:3.4rem;height:3.4rem;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;box-shadow:var(--shadow)}
+.rf-ticket-logo img{width:100%;height:100%;object-fit:contain}
+.rf-ticket-main .rf-actions{margin-top:.6rem}
+.rf-ticket-stub{position:relative;padding:2rem 1.8rem;color:#eef4f1;background:radial-gradient(22rem 14rem at 100% 0%,rgba(98,216,78,.25),transparent 60%),linear-gradient(160deg,var(--brand-deep),var(--brand) 60%,var(--brand-teal));border-left:2px dashed rgba(255,255,255,.28)}
+.rf-ticket-stub::before,.rf-ticket-stub::after{content:"";position:absolute;left:-14px;width:26px;height:26px;border-radius:50%;background:var(--paper)}
+.rf-ticket-stub::before{top:-13px}
+.rf-ticket-stub::after{bottom:-13px}
+.rf-stub-label{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mark);margin:0 0 1rem}
+.rf-ticket-stub{display:flex;flex-direction:column}
+.rf-steps{list-style:none;margin:0;padding:0;counter-reset:rf;display:grid;gap:1.1rem;flex:1;grid-auto-rows:1fr}
+.rf-steps li{counter-increment:rf;position:relative;padding-left:2.8rem}
+.rf-steps li::before{content:counter(rf);position:absolute;left:0;top:0;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;color:var(--brand);background:var(--mark)}
+.rf-steps li:not(:last-child)::after{content:"";position:absolute;left:calc(1rem - 1px);top:2.2rem;bottom:-1rem;width:2px;background:rgba(255,255,255,.18)}
+.rf-steps b{display:block;font-family:var(--display);color:#fff;font-size:1.02rem}
+.rf-steps span{display:block;color:#b9cfd6;font-size:.92rem;line-height:1.5}
+
+/* how it works: staggered entrance, then a looping "current step" highlight */
+.rf-steps li{--d:0s;animation:rfStepIn .6s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.rf-steps li:nth-child(2){--d:.45s}
+.rf-steps li:nth-child(3){--d:.9s}
+.rf-steps li::before{animation:rfPop .5s cubic-bezier(.34,1.56,.64,1) var(--d) both,rfActive 6s ease-in-out calc(1.8s + var(--d) * 4.444) infinite}
+.rf-steps li b{animation:rfText 6s ease-in-out calc(1.8s + var(--d) * 4.444) infinite}
+.rf-steps li:not(:last-child)::after{transform-origin:top;background:linear-gradient(180deg,var(--mark) 0%,rgba(98,216,78,.15) 50%,var(--mark) 100%) 0 0/100% 200%;animation:rfGrow .5s ease-out calc(var(--d) + .35s) both,rfFlow 2s linear infinite}
+@keyframes rfStepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes rfPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes rfGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes rfFlow{to{background-position:0 -200%}}
+@keyframes rfActive{0%,28%{transform:scale(1.15);box-shadow:0 0 0 6px rgba(98,216,78,.3),0 0 18px rgba(98,216,78,.6)}36%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(98,216,78,0)}}
+@keyframes rfText{0%,28%{color:var(--mark)}36%,100%{color:#fff}}
+
+/* product coupons */
+.rf-coupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.rf-coupon{--c:var(--accent);position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.rf-coupon:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--c);box-shadow:0 26px 50px -24px color-mix(in srgb,var(--c) 70%,transparent)}
+.rf-coupon-top{display:flex;align-items:center;gap:.9rem;padding:1.3rem 1.4rem;color:#fff;background:radial-gradient(14rem 8rem at 100% 0%,rgba(255,255,255,.22),transparent 60%),var(--c)}
+.rf-coupon-top h3{color:#fff;font-size:1.2rem;margin:0}
+.rf-cat{display:block;font-family:var(--display);font-size:.8rem;color:rgba(255,255,255,.8)}
+.rf-logo{flex:0 0 2.8rem;width:2.8rem;height:2.8rem;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.25rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.rf-coupon:hover .rf-logo{transform:rotate(-10deg) scale(1.08)}
+.rf-perf{position:relative;height:0;margin:0 1.4rem;border-top:2px dashed var(--line)}
+.rf-perf::before,.rf-perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.rf-perf::before{left:calc(-1.4rem - 12px)}
+.rf-perf::after{right:calc(-1.4rem - 12px)}
+.rf-coupon-body{flex:1;display:flex;flex-direction:column;gap:.8rem;padding:1.3rem 1.4rem 1.5rem}
+.rf-coupon-body p{margin:0;color:var(--muted);font-size:.98rem}
+.rf-reward{align-self:flex-start;font-family:var(--display);font-weight:700;font-size:.86rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 30%,transparent);padding:.25rem .8rem;border-radius:999px}
+.rf-code{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem .9rem;border:2px dashed var(--c);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:inherit;transition:background .2s}
+.rf-code:hover{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.rf-code-text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;letter-spacing:.12em}
+.rf-code-hint{font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--muted)}
+.rf-code.copied{border-style:solid;border-color:#27c93f}
+.rf-code.copied .rf-code-hint{color:#27c93f}
+.rf-disclosure{max-width:none}
+@media (prefers-color-scheme:dark){.rf-reward{color:#fff}}
+html[data-theme="dark"] .rf-reward{color:#fff}
+@media(max-width:760px){
+  .rf-ticket{grid-template-columns:1fr}
+  .rf-ticket-main{padding:1.6rem}
+  .rf-ticket-stub{border-left:0;border-top:2px dashed rgba(255,255,255,.28)}
+  .rf-ticket-stub::before,.rf-ticket-stub::after{display:none}
+}
