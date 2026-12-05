@@ -290,7 +290,7 @@ footer.site::before{content:"";position:absolute;top:0;left:0;right:0;height:1px
 
 /* credly badges */
 .marquee{overflow:hidden;padding:1rem 0 1.4rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.badges{list-style:none;margin:0;padding:0;display:flex;width:max-content;perspective:900px;animation:marquee 40s linear infinite}
+.badges{list-style:none;margin:0;padding:0;display:flex;width:max-content;perspective:900px;animation:marquee 70s linear infinite}
 .marquee:hover .badges,.marquee:focus-within .badges{animation-play-state:paused}
 .badge{flex:0 0 190px;margin-right:1.4rem}
 @keyframes marquee{to{transform:translateX(-50%)}}
