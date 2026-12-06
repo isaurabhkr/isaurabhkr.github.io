@@ -17,7 +17,8 @@ blog/
   mcp-servicenow-guide.html, servicenow-catalog-forms-in-claude.html  Published posts
 assets/
   style.css             All styling
-  script.js             Terminal typing animation, terminal/static toggle, hero particles
+  script.js             Scroll progress bar, dark mode button, terminal typing, terminal/static toggle, hero particles
+  theme.js              Sets light/dark in <head> before the page paints (saved choice, else system setting)
   header.js, footer.js  Shared header and footer (see COMPONENTS.md)
   favicon.svg           Site icon
   logos/                Company, school, certification and brand logos

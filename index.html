@@ -82,13 +82,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/script.js" defer></script>
 <script src="assets/header.js" defer></script>
 <script src="assets/footer.js" defer></script>
 </head>
 <body>
-<div class="scroll-progress"></div>
 <div id="header-container"></div>
 <main>
 
@@ -232,10 +232,7 @@
 <p style="margin-bottom:1.5rem">I regularly solve problems on LeetCode to sharpen my algorithmic thinking and problem-solving skills. Check out my profile to see my progress and solutions.</p>
 <div style="margin:1.5rem 0">
 <a href="https://leetcode.com/u/isaurabhkr_/" target="_blank" rel="noopener" aria-label="View LeetCode profile">
-<picture>
-<source srcset="https://leetcard.jacoblin.cool/isaurabhkr_?theme=dark&font=roboto&ext=heatmap&hide_rank=true" media="(prefers-color-scheme: dark)">
-<img id="leetcode-img" src="https://leetcard.jacoblin.cool/isaurabhkr_?theme=light&font=roboto&ext=heatmap&hide_rank=true" alt="LeetCode activity heatmap" style="max-width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)">
-</picture>
+<img id="leetcode-img" src="https://leetcard.jacoblin.cool/isaurabhkr_?theme=light&font=roboto&ext=heatmap&hide_rank=true" data-src="https://leetcard.jacoblin.cool/isaurabhkr_?theme=THEME&font=roboto&ext=heatmap&hide_rank=true" alt="LeetCode activity heatmap" style="max-width:100%;height:auto;border-radius:8px;box-shadow:var(--shadow)">
 </a>
 <div id="leetcode-fallback" style="display:none;margin-top:1rem">
 <a href="https://leetcode.com/u/isaurabhkr_/" target="_blank" rel="noopener" class="btn primary">View my LeetCode profile</a>
@@ -294,8 +291,6 @@
 </div></section>
 </main>
 <div id="footer-container"></div>
-<button class="back-to-top" aria-label="Back to top">↑</button>
-<button class="dark-mode-toggle" aria-label="Toggle dark mode">🌙</button>
 <script>
 const badgeTrack = document.getElementById('badge-track');
 if (badgeTrack) {
@@ -314,52 +309,15 @@ if (leetcodeImg) {
   };
 }
 
-// scroll progress indicator
-const scrollProgress = document.querySelector('.scroll-progress');
-window.addEventListener('scroll', () => {
-  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const progress = (scrollTop / scrollHeight) * 100;
-  scrollProgress.style.width = progress + '%';
-});
-
-// dark mode toggle
-const darkModeToggle = document.querySelector('.dark-mode-toggle');
-const html = document.documentElement;
-
-// check for saved preference or system preference
-const savedTheme = localStorage.getItem('theme');
-const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-if (savedTheme === 'dark' || (!savedTheme && systemPrefersDark)) {
-  html.setAttribute('data-theme', 'dark');
-  darkModeToggle.textContent = '☀️';
-} else {
-  html.setAttribute('data-theme', 'light');
-  darkModeToggle.textContent = '🌙';
+// LeetCode card follows the site theme
+if (leetcodeImg) {
+  const setLeetcodeTheme = () => {
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    leetcodeImg.src = leetcodeImg.dataset.src.replace('THEME', theme);
+  };
+  setLeetcodeTheme();
+  new MutationObserver(setLeetcodeTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 }
-
-darkModeToggle.addEventListener('click', () => {
-  const currentTheme = html.getAttribute('data-theme');
-  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-  html.setAttribute('data-theme', newTheme);
-  localStorage.setItem('theme', newTheme);
-  darkModeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-});
-
-// back to top button
-const backToTop = document.querySelector('.back-to-top');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 500) {
-    backToTop.classList.add('visible');
-  } else {
-    backToTop.classList.remove('visible');
-  }
-});
-
-backToTop.addEventListener('click', () => {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
 </script>
 </body>
 </html>

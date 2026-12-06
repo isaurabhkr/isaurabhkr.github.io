@@ -31,6 +31,55 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   });
 });
 
+// Scroll progress bar (shared by every page)
+const scrollProgress = document.createElement('div');
+scrollProgress.className = 'scroll-progress';
+document.body.prepend(scrollProgress);
+
+function updateScrollProgress() {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  scrollProgress.style.width = (scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0) + '%';
+}
+window.addEventListener('scroll', updateScrollProgress, { passive: true });
+updateScrollProgress();
+
+// Dark mode toggle (shared by every page). The initial theme is set by theme.js in <head>.
+const root = document.documentElement;
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const darkModeToggle = document.createElement('button');
+darkModeToggle.className = 'dark-mode-toggle';
+darkModeToggle.type = 'button';
+document.body.appendChild(darkModeToggle);
+
+function applyTheme(theme) {
+  root.setAttribute('data-theme', theme);
+  const isDark = theme === 'dark';
+  darkModeToggle.textContent = isDark ? '☀️' : '🌙';
+  darkModeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  darkModeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+function savedTheme() {
+  try { return localStorage.getItem('theme'); } catch (e) { return null; }
+}
+
+const initialTheme = savedTheme();
+applyTheme(initialTheme === 'dark' || initialTheme === 'light'
+  ? initialTheme
+  : (root.getAttribute('data-theme') || (darkQuery.matches ? 'dark' : 'light')));
+
+darkModeToggle.addEventListener('click', () => {
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+});
+
+// Follow system changes until the visitor picks a theme themselves
+darkQuery.addEventListener('change', e => {
+  if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light');
+});
+
 // Add stagger animation to cards
 const cards = document.querySelectorAll('.card, .post-card, .ref');
 cards.forEach((card, index) => {
