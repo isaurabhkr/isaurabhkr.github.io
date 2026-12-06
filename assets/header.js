@@ -10,6 +10,7 @@ function loadHeader() {
   const isBlog = currentPath.includes('/blog');
   const isBeyondCode = currentPath.includes('beyond-code');
   const isReferrals = currentPath.includes('referrals');
+  const isContact = currentPath.includes('contact');
   const isHome = currentPath === '/' || currentPath === '/index.html' || (currentPath.endsWith('index.html') && !isBlog);
 
   const headerHTML = `
@@ -22,6 +23,7 @@ function loadHeader() {
           <a href="/blog/" ${isBlog ? 'aria-current="page"' : ''}>Blog</a>
           <a href="/beyond-code/" ${isBeyondCode ? 'aria-current="page"' : ''}>Beyond Code</a>
           <a href="/referrals/" ${isReferrals ? 'aria-current="page"' : ''}>Referrals</a>
+          <a href="/contact/" ${isContact ? 'aria-current="page"' : ''}>Contact</a>
         </nav>
       </div>
     </header>

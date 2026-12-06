@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceNow Catalog Forms in Claude with MCP Gateway 0.2.0 | Saurabh Kumar</title>
+<meta name="description" content="Show ServiceNow Service Catalog forms inside Claude and submit requests from the chat, using the open-source ServiceNow MCP Gateway 0.2.0 in three steps.">
+<meta name="author" content="Saurabh Kumar">
+<link rel="canonical" href="https://isaurabhkr.github.io/blog/servicenow-catalog-forms-in-claude.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Saurabh Kumar">
+<meta property="og:url" content="https://isaurabhkr.github.io/blog/servicenow-catalog-forms-in-claude.html">
+<meta property="og:title" content="ServiceNow catalog forms in Claude, in three steps">
+<meta property="og:description" content="Submit ServiceNow catalog requests right from the chat with MCP Gateway 0.2.0.">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:author" content="https://isaurabhkr.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ServiceNow catalog forms in Claude, in three steps",
+  "description": "Show ServiceNow Service Catalog forms inside Claude and submit requests from the chat, using the open-source ServiceNow MCP Gateway 0.2.0.",
+  "datePublished": "2026-12-06",
+  "mainEntityOfPage": "https://isaurabhkr.github.io/blog/servicenow-catalog-forms-in-claude.html",
+  "keywords": ["ServiceNow", "Service Catalog", "Claude", "MCP", "MCP Apps", "MCP Gateway"],
+  "author": {"@type": "Person", "name": "Saurabh Kumar", "url": "https://isaurabhkr.github.io/"}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/script.js" defer></script>
+<script src="../assets/header.js" defer></script>
+<script src="../assets/footer.js" defer></script>
+</head>
+<body>
+<div id="header-container"></div>
+<main>
+
+<article class="post">
+<div class="band"><div class="wrap head">
+<div class="meta"><a href="/blog/">Blog</a> &nbsp;/&nbsp; <time datetime="2026-12-06">6 Dec 2026</time> &nbsp;·&nbsp; 5 min read</div>
+<h1>ServiceNow catalog forms in Claude, in three steps</h1>
+<p class="dek">With MCP Gateway 0.2.0, Claude can open a real ServiceNow catalog form in the chat, prefilled from what you said. Submit it, and the request lands in your instance.</p>
+<div class="pills"><span>ServiceNow</span><span>Claude</span><span>MCP</span></div>
+</div></div>
+<div class="wrap">
+<nav class="toc" aria-label="Contents" style="display:block"><b>In this article</b><ol>
+<li><a href="#what">What's new in 0.2.0</a></li>
+<li><a href="#setup">Set it up in three steps</a></li>
+<li><a href="#try">Try it</a></li>
+<li><a href="#limits">What it does not do yet</a></li>
+<li><a href="#links">Links</a></li></ol></nav>
+
+<div class="prose">
+<h2 id="what">What's new in 0.2.0</h2>
+<p><a href="https://github.com/yvain13/Servicenow-mcp-gateway" target="_blank" rel="noopener">ServiceNow MCP Gateway</a> is an open-source local app that turns ServiceNow REST APIs into MCP tools. If MCP is new to you, start with my <a href="/blog/mcp-servicenow-guide.html">MCP in plain English</a> post.</p>
+<p>Version 0.2.0 adds a <strong>Service Catalog server</strong>. Ask Claude for a catalog item and, instead of a wall of text, you get the item's form inside the chat. This uses MCP Apps, which let a tool show an interactive UI in the conversation.</p>
+<div class="flow" aria-label="Catalog request flow"><span>You ask Claude</span><i>→</i><span class="hub">Catalog form in chat</span><i>→</i><span>REQ + RITM in ServiceNow</span></div>
+<ul>
+<li><strong>Built from the item's variables:</strong> text, select boxes, yes/no, checkboxes, dates, references and list collectors with search, and more.</li>
+<li><strong>Checked before ordering:</strong> the gateway validates mandatory fields, choices and references.</li>
+<li><strong>Real records:</strong> ordering goes through the Service Catalog API and creates the request (REQ) and requested item (RITM).</li>
+<li><strong>Real user:</strong> with OAuth sign-in, ServiceNow sees the actual person, so ACLs and approvals still apply.</li>
+</ul>
+
+<h2 id="setup">Set it up in three steps</h2>
+<p>You need Node.js 20 or newer, Claude Desktop and a ServiceNow instance. A free <a href="https://developer.servicenow.com" target="_blank" rel="noopener">Personal Developer Instance</a> works.</p>
+<ol class="steps">
+<li><h3>Start the gateway</h3><p>One command, nothing to install. It opens the gateway UI at <code>localhost:3001</code>.</p>
+<pre><code>npx servicenow-mcp-gateway</code></pre></li>
+<li><h3>Create an OAuth client and connect it</h3><p>In ServiceNow, create an OAuth client for the gateway. Then open the gateway UI and connect your instance from the sidebar. OAuth sign-in goes through ServiceNow's own login, so SSO works. For a quick test on a dev instance, a service account also works.</p></li>
+<li><h3>Add it to Claude Desktop</h3><p>Open the <code>service-catalog</code> server in the gateway UI, click <strong>Config snippet</strong> and paste it into <code>claude_desktop_config.json</code>. Restart Claude Desktop.</p>
+<pre><code>{
+  "mcpServers": {
+    "service-catalog": {
+      "command": "npx",
+      "args": ["mcp-remote", "http://localhost:7830/mcp"]
+    }
+  }
+}</code></pre></li>
+</ol>
+<div class="callout"><p>Copy the snippet from the gateway UI rather than typing it. The port shown above is the default for the catalog server, but yours may differ.</p></div>
+
+<h2 id="try">Try it</h2>
+<p>Ask Claude something like:</p>
+<pre><code>Fill the Provision a Database form for me. It's for testing.</code></pre>
+<p>Claude opens the form with the fields it could fill from your message. Check it, complete the rest and submit. The REQ and RITM appear in your instance, just as if you'd used the portal.</p>
+<p>Here's the quick setup walkthrough:</p>
+<div style="margin:1rem 0 1.4rem;position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px">
+<iframe style="position:absolute;top:0;left:0;width:100%;height:100%" src="https://www.youtube.com/embed/0INPpNzyJn0" title="ServiceNow MCP Gateway setup video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
+
+<h2 id="limits">What it does not do yet</h2>
+<p>The gateway builds the form from the item's variables, but it doesn't run catalog UI policies, client scripts, catalog data lookups or multi-row variable sets. That makes it a good fit for simple items like the out-of-the-box <em>Provision a Database</em>, and less so for items with heavy client-side logic.</p>
+<p>Clients without MCP Apps support still work. They get the variables as text and can order with the <code>catalog_order</code> tool.</p>
+
+<h2 id="links">Links</h2>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=0INPpNzyJn0" target="_blank" rel="noopener">Quick setup video</a></li>
+<li><a href="https://www.npmjs.com/package/servicenow-mcp-gateway/v/0.2.0" target="_blank" rel="noopener">npm: servicenow-mcp-gateway 0.2.0</a></li>
+<li><a href="https://yvain13.github.io/Servicenow-mcp-gateway/" target="_blank" rel="noopener">Setup guide and full tour</a></li>
+</ul>
+<p class="callout"><small>Built with <a href="https://github.com/yvain13/Servicenow-mcp-gateway" target="_blank" rel="noopener">ServiceNow MCP Gateway</a> by <strong>Tushar Mishra</strong>. The gateway is an independent project and is not affiliated with ServiceNow, Inc.</small></p>
+</div>
+<p style="margin-top:2.5rem"><a href="/blog/">Back to all posts</a></p>
+</div></article>
+</main>
+<div id="footer-container"></div>
+</body>
+</html>

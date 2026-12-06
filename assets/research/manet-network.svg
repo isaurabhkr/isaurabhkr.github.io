@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2ecc71;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#27ae60;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="280" fill="#f8f9fa"/>
+  <text x="200" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#333" font-weight="bold">Network Coding in MANET</text>
+
+  <!-- Nodes -->
+  <circle cx="50" cy="140" r="22" fill="url(#grad1)">
+    <animate attributeName="r" values="22;24;22" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="90" r="22" fill="url(#grad2)">
+    <animate attributeName="r" values="22;24;22" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="190" r="22" fill="url(#grad2)">
+    <animate attributeName="r" values="22;24;22" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="350" cy="140" r="22" fill="url(#grad1)">
+    <animate attributeName="r" values="22;24;22" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Connection lines -->
+  <line x1="72" y1="140" x2="178" y2="90" stroke="#7f8c8d" stroke-width="2"/>
+  <line x1="72" y1="140" x2="178" y2="190" stroke="#7f8c8d" stroke-width="2"/>
+  <line x1="222" y1="90" x2="328" y2="140" stroke="#7f8c8d" stroke-width="2"/>
+  <line x1="222" y1="190" x2="328" y2="140" stroke="#7f8c8d" stroke-width="2"/>
+  <line x1="178" y1="90" x2="178" y2="190" stroke="#e74c3c" stroke-width="2" stroke-dasharray="5,5"/>
+
+  <!-- Animated packets on upper path -->
+  <circle r="6" fill="#f39c12">
+    <animateMotion dur="3s" repeatCount="indefinite" path="M72,140 L178,90"/>
+  </circle>
+  <circle r="6" fill="#f39c12">
+    <animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M222,90 L328,140"/>
+  </circle>
+
+  <!-- Animated packets on lower path -->
+  <circle r="6" fill="#9b59b6">
+    <animateMotion dur="3s" begin="0.75s" repeatCount="indefinite" path="M72,140 L178,190"/>
+  </circle>
+  <circle r="6" fill="#9b59b6">
+    <animateMotion dur="3s" begin="2.25s" repeatCount="indefinite" path="M222,190 L328,140"/>
+  </circle>
+
+  <!-- Encoded packet (red) -->
+  <circle r="7" fill="url(#grad3)">
+    <animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M178,90 L178,190"/>
+  </circle>
+
+  <!-- Labels -->
+  <text x="50" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Source</text>
+  <text x="200" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Node 1</text>
+  <text x="200" y="225" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Node 2</text>
+  <text x="350" y="175" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#555">Dest</text>
+  <text x="200" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#666">Multipath routing with coded packets</text>
+</svg>
